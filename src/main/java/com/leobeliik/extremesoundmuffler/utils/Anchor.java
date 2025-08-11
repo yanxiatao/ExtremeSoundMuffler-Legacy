@@ -9,7 +9,7 @@ import net.minecraft.client.entity.EntityPlayerSP;
 import net.minecraft.client.multiplayer.WorldClient;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.math.BlockPos;
-import net.minecraftforge.common.DimensionManager;
+import net.minecraft.world.DimensionType;
 
 import com.leobeliik.extremesoundmuffler.interfaces.ISoundLists;
 
@@ -114,7 +114,7 @@ public class Anchor {
         EntityPlayerSP player = Objects.requireNonNull(Minecraft.getMinecraft().player);
         setAnchorPos(player.getPosition());
         setDimension(
-                DimensionManager.getProvider(player.dimension).getDimensionType().getName());
+                DimensionType.getById(player.dimension).getName());
         setRadius(this.getRadius() == 0 ? 32 : this.getRadius());
     }
 
